@@ -1,6 +1,8 @@
 project(
   'jgpu', 'java',
   version: '0.1.0',
+  license: 'MIT',
+  license_files: 'LICENSE',
   meson_version: '>=1.3.0',
   default_options: ['warning_level=0'],
 )
@@ -66,13 +68,14 @@ jgpu = jar(
   'jgpu-' + meson.project_version(),
   sources,
   java_args: ['--release', '17', '-encoding', 'UTF-8', '-cp', compile_cp],
+  java_resources: structured_sources('LICENSE'),
   install: true,
 )
 custom_target(
   'jgpu-sources',
-  input: sources,
+  input: [sources, files('LICENSE')],
   output: 'jgpu-' + meson.project_version() + '-sources.jar',
-  command: [jar_tool, '--create', '--file', '@OUTPUT@', '-C', meson.project_source_root(), 'org'],
+  command: [jar_tool, '--create', '--file', '@OUTPUT@', '-C', meson.project_source_root(), 'org', '-C', meson.project_source_root(), 'LICENSE'],
   build_by_default: true,
 )
 

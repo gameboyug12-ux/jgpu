@@ -8,6 +8,7 @@ java {
     withSourcesJar()
 }
 tasks.withType<JavaCompile>().configureEach { options.release.set(17) }
+tasks.withType<Jar>().configureEach { from(rootProject.file("LICENSE")) { into("META-INF") } }
 sourceSets { main { java.setSrcDirs(listOf(".")); java.include("org/**/*.java") }; test { java.setSrcDirs(listOf("tests")) } }
 val lwjglVersion = "3.3.6"
 val os = System.getProperty("os.name").lowercase()

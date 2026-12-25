@@ -1,5 +1,7 @@
 # JGPU
 
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+
 Java GPU library built on LWJGL and Vulkan. The initial working foundation (0.1.0)
 keeps the original root `org/` package layout.
 
@@ -132,3 +134,9 @@ advanced synchronization and optional feature enabling remain to be built.
 DX11/DX12 and Android backends are not implemented. The default API does not
 enable optional Vulkan features or extensions. Use the underlying LWJGL handles
 for additional Vulkan functionality and manage external synchronization yourself.
+
+## License
+
+JGPU is licensed under the [MIT License](LICENSE). Copyright (c) 2026 gameboyug12-ux.
+The project license applies to JGPU's own code; separately resolved dependencies
+(including LWJGL and Gson) retain their respective licenses.
