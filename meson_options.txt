@@ -1,0 +1,6 @@
+option('maven_deps_dir', type: 'string', value: '',
+       description: 'Absolute directory of pre-downloaded Maven JARs (offline mode)')
+option('vulkan_smoke', type: 'boolean', value: false,
+       description: 'Include the driver-dependent Vulkan smoke test in meson test')
+option('vulkan_version', type: 'combo', choices: ['12', '14'], value: '12',
+       description: 'Vulkan API version requested by the smoke test')

@@ -5,9 +5,53 @@ keeps the original root `org/` package layout.
 
 ## Build and test
 
-Requirements: JDK 17+, Gradle 8.x, Windows or Linux (64-bit x86 / ARM64).
+Requirements: JDK 17+, Windows or Linux (64-bit x86 / ARM64). Choose Meson or Gradle.
 Vulkan device operations require a compatible driver and Vulkan loader.
 Dependencies are resolved from Maven Central, not bundled in Git.
+
+### Meson (standalone, no Gradle required)
+
+Install Python 3.11+, Meson 1.3+ and Ninja. Ensure the JDK's `java`, `javac`
+and `jar` commands are on PATH (use a JDK matching the native CPU architecture).
+
+```powershell
+python -m pip install meson ninja
+meson setup build-meson
+meson compile -C build-meson
+meson test -C build-meson --print-errorlogs
+```
+
+Meson uses its native Java `jar()` target and builds Java 17-compatible bytecode.
+The files are `build-meson/jgpu-0.1.0.jar` and
+`build-meson/jgpu-0.1.0-sources.jar`. A separate test JAR is not shipped in
+the library. Maven dependencies are fetched automatically during setup,
+cached in `build-meson/java-deps/` and verified using pinned SHA-256 hashes.
+No PowerShell wrapper or Gradle installation is needed.
+
+To build without network access, supply an absolute path containing the
+matching original LWJGL 3.3.6 core, Vulkan and platform native JARs, and
+Gson 2.11.0. Meson verifies but does not modify that directory:
+
+```powershell
+meson setup build-meson -Dmaven_deps_dir=C:/jgpu/deps
+meson compile -C build-meson
+```
+
+Optional GPU tests (requires a working Vulkan driver):
+
+```powershell
+meson compile -C build-meson vulkanSmoke
+meson configure build-meson -Dvulkan_smoke=true -Dvulkan_version=14
+meson test -C build-meson --print-errorlogs
+```
+
+The default smoke test uses Vulkan 1.2; set `-Dvulkan_version=14` to request 1.4.
+Add new Java sources to the `sources` list in the root `meson.build`.
+The Meson build supports native Windows and Linux, not cross-compilation.
+
+### Gradle (alternative)
+
+With Gradle 8.x:
 
 ```powershell
 gradle build
